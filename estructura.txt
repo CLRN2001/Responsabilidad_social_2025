@@ -1,0 +1,25 @@
+ALUMNOS
+├── id_alumno (PK, INTEGER, AUTOINCREMENT)
+├── nombre (TEXT, NOT NULL)
+├── apellido (TEXT, NOT NULL)
+├── dni (TEXT, UNIQUE, NOT NULL)
+├── huella_hash (TEXT, UNIQUE)
+├── hora_max_tardanza (TIME, DEFAULT '08:15:00')
+├── max_inasistencias (INTEGER, DEFAULT 3)
+├── activo (BOOLEAN, DEFAULT 1)
+└── fecha_registro (DATETIME)
+
+ASISTENCIAS
+├── id_asistencia (PK, INTEGER, AUTOINCREMENT)
+├── id_alumno (FK, INTEGER, NOT NULL)
+├── fecha (DATE, NOT NULL)
+├── hora_entrada (TIME)
+├── estado (TEXT: 'presente'/'ausente'/'tardanza')
+├── notificado (BOOLEAN, DEFAULT 0)
+└── observaciones (TEXT)
+
+CONFIGURACION (Opcional - para valores globales)
+├── id_config (PK)
+├── hora_max_tardanza_global (TIME, DEFAULT '08:15:00')
+├── max_inasistencias_global (INTEGER, DEFAULT 3)
+└── tolerancia_minutos (INTEGER, DEFAULT 10)
